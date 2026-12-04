@@ -1,0 +1,53 @@
+/* Gestell site styles. Brand green: #B4FF2E, background: #080B12 */
+body{margin:0;background:#080B12}
+a{color:#B4FF2E}a:hover{color:#D4FF7A}
+@keyframes gFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes gPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes gRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes gFlow{from{background-position:0 0}to{background-position:200px 0}}
+@keyframes gBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.g-rise{animation:gRise .9s ease both}
+.g-d1{animation-delay:.12s}.g-d2{animation-delay:.26s}.g-d3{animation-delay:.4s}
+.g-float{animation:gFloat 6s ease-in-out infinite}
+.g-pulse{animation:gPulse 5s ease-in-out infinite}
+.g-flow{animation:gFlow 3s linear infinite}
+.g-blink{animation:gBlink 1s steps(1) infinite}
+@keyframes gDash{to{stroke-dashoffset:-32}}
+.g-dash{stroke-dasharray:4 12;animation:gDash 1.6s linear infinite}
+.g-dash-r{stroke-dasharray:4 12;animation:gDash 2.2s linear infinite reverse}
+@keyframes gMarq{to{transform:translateX(-50%)}}
+.g-marq{animation:gMarq 32s linear infinite}
+.g-marq:hover{animation-play-state:paused}
+@keyframes gBus{to{transform:translateX(-600px)}}
+.g-bus{animation:gBus 12s linear infinite}
+@keyframes gBus2{to{transform:translateX(-1800px)}}
+.g-bus2{animation:gBus2 36s linear infinite}
+.g-card{transition:border-color .25s,transform .25s}
+.g-card:hover{border-color:rgba(180,255,46,.55)!important;transform:translateY(-3px)}
+@supports (animation-timeline: view()){.g-reveal{animation:gRise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}}
+@media (max-width: 900px){[style*="padding: 72px 0 80px"]{padding:48px 0 56px!important;gap:36px!important}}
+@media (max-width: 640px){
+[style*="padding: 96px 0 24px"],[style*="padding: 72px 0 24px"]{padding-top:52px!important;gap:28px!important}
+[style*="padding: 72px 0 80px"]{padding:32px 0 44px!important;gap:28px!important}
+[style*="padding: 72px 0 96px"]{padding:52px 0 60px!important}
+[style*="padding: 64px 0 28px"]{padding-top:48px!important}
+.g-card{padding:22px!important}
+[style*="font-size: 19px"]{font-size:17px!important}
+[style*="font-size: 24px"]{font-size:21px!important}
+[style*="gap: 8px 24px"]{gap:6px 16px!important;font-size:14px!important}
+}
+@media (max-width: 380px){[style*="font-size: 22px"]{font-size:19px!important}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+.pj-slide{display:none}.pj-slide.on{display:flex;animation:gRise .5s ease both}.pj-ctl{display:flex;align-items:center;gap:14px}.pj-btn{width:44px;height:44px;border-radius:50%;border:1px solid #333C47;background:#121821;color:#E8EAED;font-size:20px;cursor:pointer}.pj-btn:hover{border-color:#B4FF2E;color:#B4FF2E}.pj-dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pj-dot{width:10px;height:10px;padding:0;border-radius:999px;border:0;background:#333C47;cursor:pointer;position:relative}.pj-dot::after{content:"";position:absolute;inset:-17px -4px}.pj-dot.on{width:28px;background:#B4FF2E}.pj-count{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:13px;color:#8A94A0}.g-dash-v{height:26px;width:0;margin:0 auto;border-left:2px dashed #B4FF2E;opacity:.7}
+#gnav{position:fixed!important;top:0;left:0;right:0;z-index:50;background:rgba(8,11,18,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #262D36}#gnav.sc{background:rgba(8,11,18,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:#262D36}#gnav>div:not(#gprog){padding:12px 0!important}#gprog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:#B4FF2E}.gn-links a.act:not(:last-child){color:#fff!important;box-shadow:inset 0 -2px 0 #B4FF2E}.gn-sp{height:74px}html{scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}@media(max-width:720px){.gn-links{width:100%;flex-wrap:nowrap!important;overflow-x:auto;gap:18px!important;align-items:center}.gn-links a{flex:0 0 auto;white-space:nowrap}.gn-sp{height:108px}html{scroll-padding-top:116px}}.cf-l{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#C5CBD3;flex:1 1 240px;min-width:0}.cf-l input,.cf-l select,.cf-l textarea{font:inherit;font-size:16px;color:#F4F6F8;background:#0E1319;border:1px solid #333C47;border-radius:8px;padding:12px 14px;min-height:48px;box-sizing:border-box;width:100%}.cf-l textarea{resize:vertical;min-height:120px}.cf-l input:focus,.cf-l select:focus,.cf-l textarea:focus{outline:2px solid #B4FF2E;outline-offset:1px;border-color:#B4FF2E}.cf-b{min-height:48px;padding:0 28px;background:#B4FF2E;color:#0B1700;font:inherit;font-weight:600;border:0;border-radius:8px;cursor:pointer}.cf-b:hover{filter:brightness(1.08)}.st-c{flex:1 1 220px;min-width:0;padding:8px 24px;border-left:1px solid #262D36}.st-n{font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:clamp(34px,5vw,46px);line-height:1.1;color:#B4FF2E}.st-l{font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.06em;color:#A9B2BD;padding-top:4px}@media(max-width:560px){.st-c{border-left:0;border-top:1px solid #262D36;padding:16px 0}.st-c:first-child{border-top:0}}
+
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}img,svg{max-width:100%}
+
+@keyframes gKen{to{transform:scale(1.07)}}@media(prefers-reduced-motion:reduce){#herobg{animation:none!important}}
+
+/* Cursor glow and card spotlight (desktop with a mouse only) */
+#cglow{position:fixed;left:0;top:0;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;pointer-events:none;z-index:40;opacity:0;transition:opacity .4s;will-change:transform;mix-blend-mode:screen;background:radial-gradient(circle,rgba(180,255,46,.16),rgba(180,255,46,.06) 40%,transparent 68%)}
+.g-card{position:relative}
+.g-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(180,255,46,.14),transparent 62%)}
+.g-card:hover::after{opacity:1}
+@media (hover:none),(prefers-reduced-motion:reduce){#cglow{display:none}.g-card::after{display:none}}
