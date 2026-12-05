@@ -46,8 +46,13 @@ a{color:#B4FF2E}a:hover{color:#D4FF7A}
 @keyframes gKen{to{transform:scale(1.07)}}@media(prefers-reduced-motion:reduce){#herobg{animation:none!important}}
 
 /* Cursor glow and card spotlight (desktop with a mouse only) */
-#cglow{position:fixed;left:0;top:0;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;pointer-events:none;z-index:40;opacity:0;transition:opacity .4s;will-change:transform;mix-blend-mode:screen;background:radial-gradient(circle,rgba(180,255,46,.16),rgba(180,255,46,.06) 40%,transparent 68%)}
+#cglow{position:fixed;left:0;top:0;width:440px;height:440px;margin:-220px 0 0 -220px;border-radius:50%;pointer-events:none;z-index:40;opacity:0;transition:opacity .4s;will-change:transform;mix-blend-mode:screen;background:radial-gradient(circle,rgba(180,255,46,.12),rgba(180,255,46,.05) 40%,transparent 68%)}
 .g-card{position:relative}
 .g-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(180,255,46,.14),transparent 62%)}
 .g-card:hover::after{opacity:1}
 @media (hover:none),(prefers-reduced-motion:reduce){#cglow{display:none}.g-card::after{display:none}}
+
+.pj-slide{position:relative}
+.pj-slide::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(180,255,46,.10),transparent 62%)}
+.pj-slide:hover::after{opacity:1}
+@media (hover:none),(prefers-reduced-motion:reduce){.pj-slide::after{display:none}}

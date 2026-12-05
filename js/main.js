@@ -10,3 +10,14 @@ var N=[].slice.call(document.querySelectorAll('.st-n'));if(N.length&&'Intersecti
 /* Cursor glow and card spotlight */
 (function(){try{if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var g=document.getElementById('cglow');if(!g)return;var x=0,y=0,tx=0,ty=0,run=0;function loop(){x+=(tx-x)*.16;y+=(ty-y)*.16;g.style.transform='translate3d('+x+'px,'+y+'px,0)';if(Math.abs(tx-x)>.3||Math.abs(ty-y)>.3){requestAnimationFrame(loop)}else{run=0}}
 document.addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;if(g.style.opacity!=='1'){x=tx;y=ty;g.style.opacity='1'}if(!run){run=1;requestAnimationFrame(loop)}var c=e.target.closest&&e.target.closest('.g-card');if(c){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}},{passive:true});document.documentElement.addEventListener('mouseleave',function(){g.style.opacity='0'})}catch(e){}})();
+
+/* Cursor glow that follows the mouse, plus a spotlight inside cards */
+(function(){try{
+if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var g=document.getElementById('cglow');if(!g)return;
+var x=0,y=0,tx=0,ty=0,run=false,seen=false;
+function tick(){x+=(tx-x)*.14;y+=(ty-y)*.14;g.style.transform='translate3d('+x+'px,'+y+'px,0)';if(Math.abs(tx-x)>.3||Math.abs(ty-y)>.3){requestAnimationFrame(tick)}else{run=false}}
+addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;if(!seen){seen=true;x=tx;y=ty;g.style.opacity='1'}if(!run){run=true;requestAnimationFrame(tick)}
+var c=e.target.closest&&e.target.closest('.g-card,.pj-slide');if(c){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}},{passive:true});
+document.documentElement.addEventListener('mouseleave',function(){g.style.opacity='0';seen=false});
+}catch(e){}})();

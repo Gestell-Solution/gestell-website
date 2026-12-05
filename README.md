@@ -10,6 +10,7 @@ Static site. No build step. Open `index.html` in a browser, or upload the whole 
 | Look and feel (animations, form fields, nav, stats) | `css/style.css` |
 | Behavior (sticky nav, projects slider, stat counters, contact form) | `js/main.js` |
 | Images | `assets/img/` (replace a file, keep the same name) |
+| Browser tab icon | `favicon.ico` and `assets/icons/` (generated from the G logo) |
 
 ## Common edits
 
